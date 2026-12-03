@@ -1,5 +1,7 @@
 from transformers import AutoTokenizer
+
 from config import MAX_LENGTH, ENG_MODEL
+
 
 def load_tokenizer(model_name=ENG_MODEL):
     return AutoTokenizer.from_pretrained(model_name)
