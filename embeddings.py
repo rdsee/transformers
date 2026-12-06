@@ -8,7 +8,10 @@ from tokenizer_utils import tokenize_texts
 
 def load_model(model_name=ENG_MODEL):
     """Загружает базовую модель для получения hidden states."""
-    return AutoModel.from_pretrained(model_name)
+    return AutoModel.from_pretrained(
+        model_name,
+        output_attentions=True
+    )
 
 
 def get_embeddings(texts, tokenizer, model, batch_size=32):
