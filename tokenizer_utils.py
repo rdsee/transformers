@@ -1,5 +1,4 @@
 from transformers import AutoTokenizer
-
 from config import MAX_LENGTH, ENG_MODEL
 
 

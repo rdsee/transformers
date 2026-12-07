@@ -7,7 +7,6 @@ from tokenizer_utils import tokenize_texts
 
 
 def load_model(model_name=ENG_MODEL):
-    """Загружает базовую модель для получения hidden states."""
     return AutoModel.from_pretrained(
         model_name,
         output_attentions=True
@@ -15,7 +14,6 @@ def load_model(model_name=ENG_MODEL):
 
 
 def get_embeddings(texts, tokenizer, model, batch_size=32):
-    """Возвращает CLS-эмбеддинг для каждого текста в списке."""
     all_embeddings = []
 
     for i in range(0, len(texts), batch_size):
