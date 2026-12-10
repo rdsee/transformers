@@ -1,0 +1,11 @@
+=== Сравнение моделей ===
+
+Fine-tuned Model:
+  F1 (macro): 0.3333
+  Accuracy: 0.5000
+
+Baseline Model:
+  F1 (macro): 1.0000
+  Accuracy: 1.0000
+
+Изменение F1 относительно baseline: -66.67%
