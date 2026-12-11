@@ -19,6 +19,7 @@ from transformers import AutoModelForSequenceClassification
 from config import ENG_MODEL
 from embeddings import get_embeddings, load_model
 from evaluation import evaluate
+from error_analysis import analyze_errors
 from fileread import label_ids, labels, texts
 from inference import load_baseline_model, predict_baseline, predict_fine_tuned
 from sentiment_dataset import SentimentDataset
@@ -27,7 +28,6 @@ from train_epoch import train_epoch
 
 
 def get_split_indices():
-    """Одинаково делит примеры для Дней 4, 5 и 6."""
     indices = list(range(len(texts)))
     return train_test_split(
         indices,
@@ -141,6 +141,7 @@ def run_day6_comparison():
 
     preds_ft = predict_fine_tuned(val_texts, model_ft, tokenizer_ft)
     y_pred_ft = [prediction["prediction"] for prediction in preds_ft]
+    analyze_errors(val_texts, val_labels, y_pred_ft)
 
     preds_baseline = predict_baseline(
         val_texts,
@@ -148,6 +149,7 @@ def run_day6_comparison():
         embedding_model,
         tokenizer,
     )
+
     label_to_id = {"negative": 0, "positive": 1}
     y_pred_baseline = [label_to_id[prediction["prediction"]] for prediction in preds_baseline]
 

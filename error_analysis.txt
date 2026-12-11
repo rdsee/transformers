@@ -1,0 +1,27 @@
+=== АНАЛИЗ ОШИБОК FINE-TUNED МОДЕЛИ ===
+
+Всего проверочных текстов: 8
+Всего ошибок: 4
+False Positives: 0
+False Negatives: 4
+Средняя длина ошибочных текстов: 48
+Средняя длина всех текстов: 49
+
+=== FALSE POSITIVES ===
+
+=== FALSE NEGATIVES ===
+
+Текст: The pacing was great and the ending was powerful.
+Истинный класс: positive; предсказан: negative
+
+Текст: I enjoyed every minute of this heartfelt film.
+Истинный класс: positive; предсказан: negative
+
+Текст: I loved the clever story and memorable performances.
+Истинный класс: positive; предсказан: negative
+
+Текст: The film was enjoyable from start to finish.
+Истинный класс: positive; предсказан: negative
+
+=== НАБЛЮДЕНИЕ ===
+На этой выборке модель чаще пропускала positive-тексты.
